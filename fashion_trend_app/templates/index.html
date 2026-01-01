@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <title>Dự Báo Xu Hướng Tết 2026</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- Link Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Link Font Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- LINK TỚI FILE STYLE.CSS TRONG THƯ MỤC STATIC -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="header">
+        <h1></i> Fasion Trend Predict</h1>
+        <p>Dự báo xu hướng thời trang Tết Bính Ngọ 2026</p>
+    </div>
+    
+    <div class="container">
+      
+      <!-- HIỂN THỊ LỖI NẾU CÓ -->
+      {% if user_input.error %}
+      <div class="card-box">
+         <div class="error-msg"><i class="fa-solid fa-triangle-exclamation"></i> {{ user_input.error }}</div>
+         <div style="text-align: center; margin-top: 15px;">
+            <a href="/" class="back-link">Thử lại</a>
+         </div>
+      </div>
+      {% endif %}
+
+      <!-- FORM NHẬP LIỆU -->
+      {% if not best_product and not user_input.error %}
+      <div class="card-box">
+        <h3 style="color: var(--primary-color); margin-top: 0; text-align: center; margin-bottom: 25px;">
+            Nhập vùng miền và thời gian muốn dự đoán
+        </h3>
+        
+        <form action="/" method="POST" id="predictForm">
+            <!-- Input ẩn chứa Month/Year -->
+            <input type="hidden" name="month" id="hidden_month" value="12">
+            <input type="hidden" name="year" id="hidden_year" value="2025">
+
+            <div class="form-group">
+                <label class="form-label"><i class="fa-solid fa-map-location-dot"></i> Khu vực kinh doanh:</label>
+                <select name="region" class="form-select">
+                    <option value="Miền Bắc">Miền Bắc (Khí hậu lạnh)</option>
+                    <option value="Miền Trung">Miền Trung</option>
+                    <option value="Miền Nam">Miền Nam (Khí hậu nóng)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label"><i class="fa-regular fa-calendar-check"></i> Thời điểm bán hàng:</label>
+                <select id="time_selector" class="form-select" onchange="updateTimeData(this)">
+                    <option value="12-2025">Tháng 12/2025 - Chuẩn bị hàng Tết</option>
+                    <option value="1-2026">Tháng 01/2026 - Cận Tết (Cao điểm)</option>
+                    <option value="2-2026">Tháng 02/2026 - Trong & Sau Tết</option>
+                </select>
+            </div>
+
+            <button type="submit" class="analyze-btn">
+                <i class="fa-solid fa-magnifying-glass-chart"></i> Phân tích ngay
+            </button>
+        </form>
+      </div>
+      {% endif %}
+
+      <!-- KẾT QUẢ DỰ BÁO -->
+      {% if best_product %}
+      <div class="card-box">
+        <a href="/" class="back-link"><i class="fa-solid fa-arrow-left"></i> Nhập lại dữ liệu</a>
+        
+        <div class="result-header">
+            <div class="score-circle">
+                <span class="score-val">{{ best_product.score }}</span>
+                <span class="score-label">Điểm</span>
+            </div>
+            
+            <div style="font-size: 0.85rem; color: #999; text-transform: uppercase; letter-spacing: 1px;">Sản phẩm Top 1</div>
+            <div class="main-product-title">{{ best_product.category }}</div>
+            <div class="main-product-detail">
+                Chất liệu: <b>{{ best_product.material }}</b> <br>
+                Style: {{ best_product.style }}
+            </div>
+
+            <!-- HIỂN THỊ THỜI TIẾT TỰ ĐỘNG -->
+            {% if weather_info %}
+            <div class="weather-badge">
+                <i class="fa-solid fa-cloud-sun"></i> 
+                {{ weather_info.weather_condition|title }} 
+                ({{ weather_info.perceived_temp }}°C)
+            </div>
+            {% endif %}
+            
+            <div style="margin-top: 10px; font-size: 0.85rem; color: #888;">
+                <i class="fa-solid fa-location-dot"></i> {{ user_input.region }} &bull; 
+                <i class="fa-regular fa-clock"></i> Tháng {{ user_input.month }}/{{ user_input.year }}
+            </div>
+        </div>
+
+        <div>
+            <h4 style="color: var(--primary-color); margin-bottom: 15px;">
+                <i class="fa-solid fa-list-ul"></i> Top 5 Gợi ý khác:
+            </h4>
+            <div class="recommendation-list">
+                {% for item in recommendations %}
+                <div class="rec-item">
+                    <div>
+                        <div style="font-weight: 700; color: #333; text-transform: capitalize;">{{ item.category }}</div>
+                        <div style="font-size: 0.85rem; color: #666;">
+                            {{ item.material }} - {{ item.style }}
+                        </div>
+                    </div>
+                    <div style="font-weight: 700; color: var(--btn-color);">{{ item.score }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+
+    <!-- SCRIPT TÁCH THÁNG/NĂM -->
+    <script>
+        function updateTimeData(selectObject) {
+            var value = selectObject.value;
+            var parts = value.split('-'); 
+            
+            if(parts.length === 2) {
+                document.getElementById('hidden_month').value = parts[0];
+                document.getElementById('hidden_year').value = parts[1];
+            }
+        }
+        window.onload = function() {
+            var select = document.getElementById('time_selector');
+            if(select) updateTimeData(select);
+        };
+    </script>
+</body>
+</html>

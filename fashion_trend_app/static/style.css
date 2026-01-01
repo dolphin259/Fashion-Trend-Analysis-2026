@@ -1,0 +1,95 @@
+:root {
+    --primary-color: #6C5B7B; /* Tím trầm */
+    --accent-color: #F8B195;   /* Cam pastel */
+    --btn-color: #C06C84;      /* Hồng đất */
+    --bg-color: #f6f5f7;
+    --text-dark: #2d3436;
+}
+
+body { font-family: 'Montserrat', sans-serif; background-color: var(--bg-color); margin: 0; padding-bottom: 50px; color: var(--text-dark); }
+
+.header {
+    background: linear-gradient(135deg, #355C7D, #6C5B7B, #C06C84);
+    padding: 50px 20px;
+    text-align: center;
+    color: white;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.header h1 { margin: 0; font-size: 2rem; text-transform: uppercase; letter-spacing: 2px; }
+.header p { opacity: 0.9; margin-top: 10px; font-weight: 300; }
+
+.container { max-width: 700px; margin: -40px auto 0; padding: 0 20px; position: relative; z-index: 10; }
+
+.card-box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    animation: slideUp 0.6s ease-out;
+    margin-bottom: 20px;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Form Styles */
+.form-label { font-weight: 600; color: #444; margin-bottom: 8px; display: block; }
+.form-select {
+    width: 100%; padding: 15px; border: 2px solid #eee; border-radius: 12px;
+    font-size: 16px; font-family: inherit; background-color: #fff; transition: 0.3s;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%236C5B7B%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat; background-position: right 15px top 50%; background-size: 12px auto;
+}
+.form-select:focus { border-color: var(--primary-color); outline: none; }
+.form-group { margin-bottom: 20px; }
+
+.analyze-btn {
+    width: 100%; padding: 16px; background: var(--btn-color); color: white;
+    border: none; border-radius: 12px; font-size: 16px; font-weight: 700;
+    cursor: pointer; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(192, 108, 132, 0.4);
+}
+.analyze-btn:hover { background: #a55b70; transform: translateY(-2px); }
+
+/* Result Styles */
+.result-header { text-align: center; margin-bottom: 25px; border-bottom: 2px dashed #eee; padding-bottom: 20px; }
+
+.score-circle {
+    width: 110px; height: 110px;
+    background: linear-gradient(135deg, var(--primary-color), var(--btn-color));
+    border-radius: 50%; color: white;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin: 0 auto 15px; border: 4px solid white;
+    box-shadow: 0 8px 15px rgba(108, 91, 123, 0.3);
+}
+.score-val { font-size: 2.2rem; font-weight: 700; line-height: 1; }
+.score-label { font-size: 0.75rem; opacity: 0.9; margin-top: 4px; text-transform: uppercase; }
+
+.main-product-title { color: var(--primary-color); font-size: 1.6rem; margin: 10px 0 5px; font-weight: 700; text-transform: capitalize;}
+.main-product-detail { color: #666; font-size: 1.1rem; }
+
+.weather-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #E8F6F3; color: #16A085;
+    padding: 8px 15px; border-radius: 20px;
+    font-size: 0.9rem; font-weight: 600; margin-top: 15px;
+    border: 1px solid #D1F2EB;
+}
+
+.rec-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 15px; background: #f9f9f9; border-radius: 10px;
+    margin-bottom: 10px; border-left: 4px solid var(--accent-color);
+    transition: 0.2s;
+}
+.rec-item:hover { transform: translateX(5px); background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+
+.back-link { display: inline-block; margin-bottom: 20px; color: #888; text-decoration: none; font-weight: 600; }
+.back-link:hover { color: var(--btn-color); }
+
+.error-msg { color: #e74c3c; background: #fadbd8; padding: 15px; border-radius: 10px; text-align: center; font-weight: 600; }
